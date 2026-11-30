@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Lamplight in a stairwell">
+  <defs>
+    <linearGradient id="i-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#53392d"/>
+      <stop offset="100%" stop-color="#140d0b"/>
+    </linearGradient>
+    <linearGradient id="i-pane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6cb94" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#f6cb94" stop-opacity="0.14"/>
+    </linearGradient>
+    <linearGradient id="i-spill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8a05c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#e8a05c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="i-floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#i-wall)"/>
+  <path d="M214 62 L314 78 L314 324 L214 308 Z" fill="url(#i-pane)"/>
+  <path d="M264 70 L264 316" stroke="#140d0b" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M214 185 L314 201" stroke="#140d0b" stroke-opacity="0.55" stroke-width="4"/>
+  <path d="M314 78 L400 110 L400 396 L314 324 Z" fill="url(#i-spill)"/>
+  <!-- The stair climbs the full frame. Portrait gives the flight somewhere to
+       go; at 16:10 only three treads ever fitted. -->
+  <g fill="#f6cb94">
+    <path d="M24 532 L116 512 L116 524 L24 544 Z" opacity="0.2"/>
+    <path d="M42 480 L132 460 L132 472 L42 492 Z" opacity="0.17"/>
+    <path d="M60 430 L148 410 L148 422 L60 442 Z" opacity="0.14"/>
+    <path d="M78 380 L162 361 L162 373 L78 392 Z" opacity="0.11"/>
+    <path d="M96 332 L176 314 L176 326 L96 344 Z" opacity="0.08"/>
+    <path d="M114 286 L190 269 L190 281 L114 298 Z" opacity="0.06"/>
+  </g>
+  <path d="M0 96 L18 102 L18 600 L0 600 Z" fill="#05060a" opacity="0.7"/>
+  <rect width="400" height="600" fill="url(#i-floor)"/>
+</svg>

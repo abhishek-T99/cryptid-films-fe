@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="A track at last light">
+  <defs>
+    <linearGradient id="r-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a4455"/>
+      <stop offset="62%" stop-color="#2a2030"/>
+      <stop offset="100%" stop-color="#140f18"/>
+    </linearGradient>
+    <radialGradient id="r-dusk" cx="0.5" cy="0.58" r="0.45">
+      <stop offset="0%" stop-color="#e9a271" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e9a271" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#241a22"/>
+      <stop offset="100%" stop-color="#0b080c"/>
+    </linearGradient>
+    <linearGradient id="r-track" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e9c89f" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#e9c89f" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="r-floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#r-sky)"/>
+  <rect width="400" height="600" fill="url(#r-dusk)"/>
+  <path d="M0 346 L72 324 L140 344 L210 312 L282 338 L400 316 L400 364 L0 364 Z" fill="#0b080c" opacity="0.72"/>
+  <rect y="360" width="400" height="240" fill="url(#r-ground)"/>
+  <!-- Vanishing point high, track opening to the full width of the base. The
+       depth that implies is the whole reason to shoot it portrait. -->
+  <path d="M188 360 L214 360 L336 600 L58 600 Z" fill="url(#r-track)"/>
+  <g fill="#e9c89f" opacity="0.26">
+    <rect x="198" y="380" width="5" height="9"/>
+    <rect x="197" y="412" width="6" height="12"/>
+    <rect x="195" y="454" width="8" height="15"/>
+    <rect x="193" y="508" width="11" height="19"/>
+    <rect x="190" y="574" width="14" height="24"/>
+  </g>
+  <rect width="400" height="600" fill="url(#r-floor)"/>
+</svg>

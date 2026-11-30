@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 900" width="2100" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A coastline before rain">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#44596b"/>
+      <stop offset="52%" stop-color="#1d2b36"/>
+      <stop offset="100%" stop-color="#080b10"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.68" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#9dc4e0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#9dc4e0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Brightest at the horizon and falling away toward the viewer, the way
+         water reads when the light is behind it. -->
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d4757"/>
+      <stop offset="40%" stop-color="#121d26"/>
+      <stop offset="100%" stop-color="#070a0e"/>
+    </linearGradient>
+    <linearGradient id="moonpath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe4f2" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#cfe4f2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="2100" height="900" fill="url(#sky)"/>
+  <rect width="2100" height="900" fill="url(#glow)"/>
+
+  <circle cx="1428" cy="262" r="62" fill="#9dc4e0" opacity="0.22"/>
+  <circle cx="1428" cy="262" r="30" fill="#9dc4e0" opacity="0.46"/>
+
+  <!-- Horizon high enough to sit in the lit part of the sky: shapes placed
+       below ~y600 fall into the gradient's black end and vanish. -->
+  <rect y="470" width="2100" height="430" fill="url(#sea)"/>
+  <rect y="468" width="2100" height="2" fill="#5d8099" opacity="0.5"/>
+
+  <path d="M1360 470 L1496 470 L1680 900 L1180 900 Z" fill="url(#moonpath)"/>
+
+  <!-- Headlands, cut against the sky rather than against the dark. -->
+  <path d="M0 452 L210 388 L372 446 L498 418 L596 470 L0 470 Z" fill="#05060a" opacity="0.72"/>
+  <path d="M2100 404 L1944 428 L1838 478 L1764 470 L2100 470 Z" fill="#05060a" opacity="0.72"/>
+
+  <!-- Swell lines, lighter than the water so they read as movement. -->
+  <path d="M0 556 L640 540 L1280 562 L2100 544" fill="none" stroke="#86aac2" stroke-opacity="0.14" stroke-width="3"/>
+  <path d="M0 640 L720 664 L1460 630 L2100 652" fill="none" stroke="#86aac2" stroke-opacity="0.1" stroke-width="3"/>
+
+  <rect width="2100" height="900" fill="url(#floor)"/>
+</svg>

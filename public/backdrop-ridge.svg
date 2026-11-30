@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2100 900" width="2100" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A valley at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c4457"/>
+      <stop offset="58%" stop-color="#191d29"/>
+      <stop offset="100%" stop-color="#07080d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.68" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#e0bd6b" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#e0bd6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="2100" height="900" fill="url(#sky)"/>
+  <rect width="2100" height="900" fill="url(#glow)"/>
+
+  <circle cx="1428" cy="270" r="62" fill="#e0bd6b" opacity="0.22"/>
+  <circle cx="1428" cy="270" r="30" fill="#e0bd6b" opacity="0.42"/>
+
+  <path d="M0 560 L300 400 L520 490 L760 330 L1040 470 L1300 360 L1600 480 L1900 380 L2100 470 L2100 900 L0 900 Z" fill="#05060a" opacity="0.38"/>
+  <path d="M0 660 L380 520 L640 600 L980 460 L1320 580 L1680 470 L2100 560 L2100 900 L0 900 Z" fill="#05060a" opacity="0.62"/>
+  <path d="M0 760 L460 680 L900 740 L1400 670 L2100 730 L2100 900 L0 900 Z" fill="#05060a" opacity="0.85"/>
+
+  <rect width="2100" height="900" fill="url(#floor)"/>
+</svg>
