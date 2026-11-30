@@ -1,0 +1,80 @@
+import { Route, Routes } from 'react-router-dom'
+
+import { MOVIE_ROUTE_QUERIES } from '@/data/movieRoutes'
+import ContactForm from '@/pages/ContactForm'
+import Home from '@/pages/Home'
+import MovieDetail from '@/pages/MovieDetail'
+import MoviesIndex from '@/pages/MoviesIndex'
+import NotFound from '@/pages/NotFound'
+import PageView from '@/pages/PageView'
+import ServiceDetail from '@/pages/ServiceDetail'
+import ServicesIndex from '@/pages/ServicesIndex'
+
+/**
+ * The 38 routes, and which endpoint owns each.
+ *
+ *   20  pages     GET /api/pages/?path=…      live now
+ *    9  films     GET /api/movies/            live now
+ *    8  services  GET /api/services/          live now
+ *    2  contact   GET /api/contact/desks/     live now
+ *
+ * ──────────────────────────────────────────────────────────────────────────
+ * ROUTE ORDERING RULE — the one thing in this file that will bite.
+ *
+ * The eight reserved segments under /movies are filtered VIEWS of the film
+ * catalogue, not film slugs. They must be declared BEFORE `/movies/:slug`,
+ * or "features" matches the slug route and the catalogue is never queried.
+ * Same for `/services/facilities`, which is a page alias, ahead of
+ * `/services/:slug`.
+ *
+ * React Router v7 ranks static segments above dynamic ones, so this is belt
+ * and braces rather than the only defence — but the order is also how a
+ * reader learns which segments are reserved, so it stays explicit.
+ * ──────────────────────────────────────────────────────────────────────────
+ */
+
+// Derived from the route-to-query table rather than retyped, so a route added
+// there cannot be forgotten here. Mirrors pages/models.py
+// RESERVED_MOVIE_SEGMENTS, which rejects a Page or a Movie slug colliding with
+// one of these.
+const RESERVED_MOVIE_ROUTES = Object.keys(MOVIE_ROUTE_QUERIES).filter(
+  (path) => path !== '/movies',
+)
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+
+      {/* --- pages: section roots and prose ------------------------------ */}
+      <Route path="/about" element={<PageView />} />
+      <Route path="/contact" element={<PageView />} />
+      <Route path="/about/:slug" element={<PageView />} />
+      <Route path="/legal/:slug" element={<PageView />} />
+      <Route path="/contact/submissions" element={<PageView />} />
+      <Route path="/contact/visit" element={<PageView />} />
+
+      {/* --- films: the eight reserved segments FIRST --------------------
+          Each is a filtered VIEW of the catalogue, not a film slug. Declared
+          ahead of /movies/:slug so "features" never resolves as a slug. --- */}
+      <Route path="/movies" element={<MoviesIndex />} />
+      {RESERVED_MOVIE_ROUTES.map((path) => (
+        <Route key={path} path={path} element={<MoviesIndex />} />
+      ))}
+      <Route path="/movies/:slug" element={<MovieDetail />} />
+
+      {/* --- services: the page ALIAS first ------------------------------
+          /services/facilities is a Page aliasing /about/facilities, not a
+          service offering. Declared ahead of /services/:slug. ------------ */}
+      <Route path="/services" element={<ServicesIndex />} />
+      <Route path="/services/facilities" element={<PageView />} />
+      <Route path="/services/:slug" element={<ServiceDetail />} />
+
+      {/* --- contact: the two form desks --------------------------------- */}
+      <Route path="/contact/enquiry" element={<ContactForm desk="enquiry" />} />
+      <Route path="/contact/press" element={<ContactForm desk="press" />} />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  )
+}

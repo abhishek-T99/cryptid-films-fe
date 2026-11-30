@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Trunks in low mist">
+  <defs>
+    <linearGradient id="f-air" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d4a42"/>
+      <stop offset="100%" stop-color="#101712"/>
+    </linearGradient>
+    <radialGradient id="f-sun" cx="0.3" cy="0.18" r="0.55">
+      <stop offset="0%" stop-color="#cfe0b8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#cfe0b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="f-mist" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#b9cbb4" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#b9cbb4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="f-floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#f-air)"/>
+  <rect width="400" height="600" fill="url(#f-sun)"/>
+  <!-- Trunks run the full height. A portrait frame is the one this subject
+       always wanted; the 16:10 crop cut every trunk off at the knee. -->
+  <g fill="#070b08">
+    <path d="M44 0 L66 0 L74 600 L36 600 Z" opacity="0.8"/>
+    <path d="M146 0 L160 0 L166 600 L138 600 Z" opacity="0.66"/>
+    <path d="M244 0 L262 0 L270 600 L236 600 Z" opacity="0.78"/>
+    <path d="M334 0 L346 0 L352 600 L328 600 Z" opacity="0.58"/>
+    <path d="M102 0 L109 0 L112 600 L98 600 Z" opacity="0.42"/>
+    <path d="M302 0 L308 0 L311 600 L299 600 Z" opacity="0.38"/>
+    <path d="M196 0 L201 0 L203 600 L193 600 Z" opacity="0.3"/>
+  </g>
+  <rect y="352" width="400" height="248" fill="url(#f-mist)"/>
+  <rect width="400" height="600" fill="url(#f-floor)"/>
+</svg>

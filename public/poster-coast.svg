@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Moonlight on open water">
+  <defs>
+    <linearGradient id="c-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a6176"/>
+      <stop offset="100%" stop-color="#1b2833"/>
+    </linearGradient>
+    <linearGradient id="c-sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#304d5e"/>
+      <stop offset="100%" stop-color="#0a1016"/>
+    </linearGradient>
+    <linearGradient id="c-path" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d6e9f5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#d6e9f5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="c-floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.5"/>
+      <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#c-sky)"/>
+  <circle cx="266" cy="132" r="30" fill="#9dc4e0" opacity="0.18"/>
+  <circle cx="266" cy="132" r="15" fill="#cfe4f2" opacity="0.5"/>
+  <path d="M0 322 L42 292 L78 314 L106 300 L130 322 Z" fill="#05060a" opacity="0.72"/>
+  <path d="M400 306 L362 316 L334 328 L400 328 Z" fill="#05060a" opacity="0.72"/>
+  <rect y="322" width="400" height="278" fill="url(#c-sea)"/>
+  <rect y="321" width="400" height="1" fill="#6e93ad" opacity="0.55"/>
+  <!-- The moonpath runs the full depth of the frame. In 2:3 it is the spine of
+       the composition rather than an incidental detail of a wide crop. -->
+  <path d="M250 322 L282 322 L352 600 L168 600 Z" fill="url(#c-path)"/>
+  <path d="M0 372 L120 364 L244 378 L400 368" fill="none" stroke="#86aac2" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M0 436 L138 448 L278 432 L400 442" fill="none" stroke="#86aac2" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M0 508 L150 496 L290 512 L400 500" fill="none" stroke="#86aac2" stroke-opacity="0.09" stroke-width="2"/>
+  <rect width="400" height="600" fill="url(#c-floor)"/>
+</svg>

@@ -50,3 +50,7 @@ coverage/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Agent tooling ---------------------------------------------------------
+# Claude Code's guide to this repo; not versioned.
+CLAUDE.md

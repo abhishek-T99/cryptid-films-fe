@@ -1,42 +1,193 @@
-:root {
+/* Inter, self-hosted. The brief was "the font Netflix uses" — that is Netflix
+   Sans (Dalton Maag, 2017-2023), which Netflix keeps under exclusive licence
+   and does not sell. Inter is the closest freely-licensable match: the same
+   screen-first grotesque with a tall x-height and a Thin-to-Black range.
+
+   Self-hosted rather than pulled from Google Fonts, for the same reason the
+   backend serves its Swagger assets from the project instead of a CDN: no
+   third-party request on every page load, and nothing to break if that third
+   party goes down.
+
+   The `opsz` build, not the default `wght` one: it carries Inter's optical-
+   size axis as well as the full 100-900 weight range, so display type is cut
+   tighter and small type opens up, automatically, from one file. CSS applies
+   it without being asked — `font-optical-sizing: auto` is the initial value.
+   It costs 71kB latin against 47kB, paid once and cached. */
+@import '@fontsource-variable/inter/opsz.css';
+@import 'tailwindcss';
+
+/* ===========================================================================
+   Design tokens
+   ---------------------------------------------------------------------------
+   Tailwind v4 is configured here rather than in a JS config file. Every
+   `--color-*` below becomes a real utility — `--color-accent` gives you
+   `bg-accent`, `text-accent`, `border-accent` and so on — so the palette has
+   one source of truth and no hex codes belong in components.
+   =========================================================================== */
+
+@theme {
   --color-bg: #0b0b0d;
   --color-surface: #141418;
-  --color-text: #f2f2f0;
+  --color-panel: #121216;
+
+  /* Text, from brightest to quietest. */
+  --color-ink: #f2f2f0;
   --color-muted: #8f8f96;
+  /* Between muted and ink. For text that sits on an UNKNOWN backdrop — the
+     header is translucent, so the nav labels sit on whatever still is behind
+     them. Measured over the hero, muted came in at 2.67:1, under the 4.5:1
+     minimum; this clears it without flattening the hierarchy against the
+     active item, which stays full ink. */
+  --color-ink-soft: #c6c6cc;
+  --color-dim: #6c6c74;
+  --color-faint: #72727a;
+
   --color-accent: #c8a24a;
+  /* Text sitting on an accent fill — near-black with a warm cast. */
+  --color-accent-ink: #15110a;
+
   --color-ok: #4ca96b;
   --color-warn: #c9933f;
   --color-error: #c9554f;
 
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
-    Roboto, Helvetica, Arial, sans-serif;
+  /* 'Inter Variable' is the family name the @fontsource-variable package
+     registers; plain 'Inter' is kept next in line for anyone who has the
+     static family installed locally. Before this, the stack named 'Inter'
+     but nothing ever loaded it, so every page silently rendered in the
+     system UI face. */
+  --font-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui,
+    -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  color-scheme: dark;
-  font-family: var(--font-sans);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
+  /* The project's one easing curve, as `ease-smooth`. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* `animate-mega-in` — replays when the mega panel swaps its contents. */
+  --animate-mega-in: mega-in 0.4s var(--ease-smooth);
+
+  @keyframes mega-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* ===========================================================================
+   Base
+   =========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* The fixed header's height, in ONE place. The bar sets its own height
+     from this and the homepage hero offsets itself by the same value, so
+     the reel can never creep back under the navigation. */
+  --header-h: 66px;
+}
+
+@media (min-width: 1101px) {
+  :root {
+    --header-h: 78px;
+  }
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background-color: var(--color-bg);
-  color: var(--color-text);
+  @apply bg-bg text-ink font-sans antialiased;
+  line-height: 1.6;
+
+  /* Scroll anchoring off. It exists to stop content loading ABOVE you from
+     shifting what you are reading — useful on a feed, actively harmful here.
+     Every page fetches once and then grows by its whole body, so on Back the
+     browser restored the right offset (900) and anchoring then pushed it
+     down by exactly the height the page gained (+3453 -> 4352), dropping the
+     reader at the foot of a page they had barely scrolled.
+     Nothing on this site streams content in above the viewport, so there is
+     no case left for anchoring to help with. */
+  overflow-anchor: none;
 }
 
-img,
-svg,
-video {
-  display: block;
-  max-width: 100%;
+/* One focus ring for the whole site, rather than repeating three focus-visible
+   utilities on every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
-a {
-  color: var(--color-accent);
+/* ===========================================================================
+   Custom utilities
+   ---------------------------------------------------------------------------
+   Reserved for effects that utilities genuinely cannot express: multi-layer
+   gradients, and gradients clipped to glyphs. Everything else is utilities in
+   the markup. Keep this list short.
+   =========================================================================== */
+
+/* Gold gradient clipped to text, overlaid with fine horizontal bands so large
+   type reads as engraved metal rather than flat colour. Used by the 404. */
+@utility text-gold-engraved {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.26) 0 2px, transparent 2px 6px),
+    linear-gradient(168deg, #faf1dc 2%, #e0bd6b 30%, #c8a24a 55%, #6d5219 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* A lit hairline that fades out at both ends. */
+@utility rule-glow {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(200 162 74 / 0.28) 20%,
+    rgb(255 255 255 / 0.12) 50%,
+    rgb(200 162 74 / 0.28) 80%,
+    transparent
+  );
+}
+
+/* The same idea, gold only — used along the top edge of the mega panel. */
+@utility rule-accent {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    rgb(200 162 74 / 0.6),
+    transparent
+  );
+}
+
+/* Centre-out underline for nav triggers. */
+@utility rule-underline {
+  background-image: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
+}
+
+/* Dark glass with a warm highlight in the top-right corner. */
+@utility surface-panel {
+  background-image: radial-gradient(
+    120% 100% at 100% 0%,
+    rgb(200 162 74 / 0.1),
+    transparent 55%
+  );
+  background-color: rgb(18 18 22 / 0.94);
+}
+
+/* Soft pools of light behind hero and footer sections. */
+@utility glow-gold {
+  background-image: radial-gradient(
+    circle,
+    rgb(200 162 74 / 0.17),
+    transparent 68%
+  );
+}
+
+@utility glow-cool {
+  background-image: radial-gradient(
+    circle,
+    rgb(76 94 169 / 0.16),
+    transparent 68%
+  );
 }

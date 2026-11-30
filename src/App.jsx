@@ -1,43 +1,33 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter } from 'react-router-dom'
 
-import { getHealth } from '@/lib/api'
-import './App.css'
+import { ChromeProvider } from '@/chrome/ChromeProvider'
+import BackToTop from '@/components/BackToTop'
+import Footer from '@/components/Footer/Footer'
+import Header from '@/components/Header/Header'
+import ScrollToTop from '@/components/ScrollToTop'
+import AppRoutes from '@/routes'
 
 /**
- * Placeholder landing view. It exists to prove the frontend reaches the
- * backend — replace it with the real site once routing and pages land.
+ * Application shell: the chrome every page shares, wrapped around the router.
+ *
+ * Until M3 this switched on `window.location.pathname` read at module scope.
+ * That stand-in is gone — `src/routes.jsx` owns the route table now, including
+ * the ordering rule that keeps `/movies/features` from matching
+ * `/movies/:slug`.
+ *
+ * ChromeProvider sits OUTSIDE the router so the navigation and footer are
+ * fetched once per session rather than on every route change.
  */
 export default function App() {
-  const [status, setStatus] = useState('checking')
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    getHealth({ signal: controller.signal })
-      .then((data) => setStatus(data.status === 'ok' ? 'connected' : 'degraded'))
-      .catch((error) => {
-        if (error.name !== 'AbortError') setStatus('unreachable')
-      })
-
-    return () => controller.abort()
-  }, [])
-
   return (
-    <main className="app">
-      <h1 className="app__title">Cryptid Films</h1>
-      <p className="app__tagline">Features, shorts and documentaries.</p>
-
-      <p className={`app__status app__status--${status}`}>
-        <span className="app__dot" aria-hidden="true" />
-        {
-          {
-            checking: 'Contacting the API…',
-            connected: 'API connected',
-            degraded: 'API reachable, database unhealthy',
-            unreachable: 'API unreachable — is the Django server running?',
-          }[status]
-        }
-      </p>
-    </main>
+    <BrowserRouter>
+      <ScrollToTop />
+      <ChromeProvider>
+        <Header />
+        <AppRoutes />
+        <Footer />
+        <BackToTop />
+      </ChromeProvider>
+    </BrowserRouter>
   )
 }

@@ -11,11 +11,14 @@
 const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 export class ApiError extends Error {
-  constructor(message, { status, data }) {
+  constructor(message, { status, data, body }) {
     super(message)
     this.name = 'ApiError'
     this.status = status
     this.data = data
+    // Set only when the response was not JSON — a proxy error page or a
+    // gateway timeout. Truncated, and the raw text is all there is to go on.
+    this.body = body
   }
 }
 
@@ -58,7 +61,22 @@ async function request(path, { method = 'GET', body, signal, ...rest } = {}) {
 
   // 204 and other empty responses have no body to parse.
   const text = await response.text()
-  const data = text ? JSON.parse(text) : null
+
+  // The backend guarantees JSON on every /api/ response, errors included.
+  // What it cannot cover is a body it never produced — a proxy error page, a
+  // gateway timeout, an HTML 502. Parsing those raised a SyntaxError that
+  // bypassed ApiError entirely, so callers saw a crash instead of a status.
+  let data = null
+  if (text) {
+    try {
+      data = JSON.parse(text)
+    } catch {
+      throw new ApiError(
+        `${method} ${path} returned a non-JSON body (${response.status})`,
+        { status: response.status, data: null, body: text.slice(0, 500) },
+      )
+    }
+  }
 
   if (!response.ok) {
     throw new ApiError(`${method} ${path} failed with ${response.status}`, {

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600" width="400" height="600" role="img" aria-label="Placeholder still">
+  <defs>
+    <linearGradient id="poster-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#20202a" />
+      <stop offset="50%" stop-color="#17171d" />
+      <stop offset="100%" stop-color="#0d0d11" />
+    </linearGradient>
+    <linearGradient id="poster-glow" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#c8a24a" stop-opacity="0.26" />
+      <stop offset="100%" stop-color="#c8a24a" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="600" fill="url(#poster-bg)" />
+  <!-- Suggestion of a ridgeline, so the card reads as a still rather than an
+       error state. Set low in the 2:3 frame: the upper half carries the sky,
+       which is where a one-sheet puts its air. -->
+  <path d="M0 404 L72 338 L130 382 L190 304 L260 364 L322 318 L400 378 L400 600 L0 600 Z" fill="#0a0a0d" opacity="0.85" />
+  <path d="M0 458 L92 392 L160 434 L235 374 L308 422 L400 364 L400 600 L0 600 Z" fill="#07070a" opacity="0.9" />
+  <circle cx="296" cy="150" r="27" fill="#c8a24a" opacity="0.18" />
+  <circle cx="296" cy="150" r="13" fill="#e3c173" opacity="0.32" />
+  <rect width="400" height="600" fill="url(#poster-glow)" />
+</svg>
