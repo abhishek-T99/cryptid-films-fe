@@ -115,7 +115,20 @@ function Credits({ credits }) {
                   className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-white/[0.05] pb-2"
                 >
                   <dt className="text-muted">{entry.role}</dt>
-                  <dd className="m-0 text-ink">{entry.name}</dd>
+                  <dd className="m-0 text-ink">
+                    {/* `path` is present only when that person has a profile
+                        worth opening, so this never links to an empty page. */}
+                    {entry.path ? (
+                      <Link
+                        to={entry.path}
+                        className="text-ink no-underline transition-colors duration-200 ease-smooth hover:text-accent"
+                      >
+                        {entry.name}
+                      </Link>
+                    ) : (
+                      entry.name
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>

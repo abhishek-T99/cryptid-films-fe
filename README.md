@@ -64,7 +64,7 @@ src/
   pages/             One component per route group
   data/              GENERATED fallback payloads + the movie route table
   lib/api.js         fetch wrapper — all backend calls go through this
-  routes.jsx         The 38-route table and the ordering rule
+  routes.jsx         The 39-route table and the ordering rule
   App.jsx            Shell: router + chrome + page
   index.css          Tailwind import, design tokens, custom utilities
   main.jsx           Entry point
@@ -75,7 +75,7 @@ vitest.config.js   Test runner (jsdom, @ alias, setup file)
 
 ### Routing
 
-`src/routes.jsx` owns all 38 routes. **The ordering rule there is
+`src/routes.jsx` owns all 39 routes. **The ordering rule there is
 load-bearing**: the eight reserved segments under `/movies` — `features`,
 `shorts`, `documentaries`, `series`, `now-showing`, `in-production`,
 `development`, `archive` — are filtered VIEWS of the catalogue, not film
@@ -385,7 +385,7 @@ deployment environment *before* running `npm run build`, not after.
 
 ## Next steps
 
-All 38 routes render from the API. Still open, and deliberately so:
+All 39 routes render from the API. Still open, and deliberately so:
 
 - **Markdown rendering.** `Page.body` and `ServiceOffering.body` are Markdown
   and currently render as plain text. `react-markdown` (raw HTML disabled) is

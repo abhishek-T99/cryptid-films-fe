@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="Portrait placeholder">
+  <defs>
+    <linearGradient id="slate-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2f3742"/>
+      <stop offset="100%" stop-color="#101318"/>
+    </linearGradient>
+    <radialGradient id="slate-key" cx="0.62" cy="0.26" r="0.62">
+      <stop offset="0%" stop-color="#8fa3b8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#8fa3b8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slate-floor" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#slate-bg)"/>
+  <rect width="400" height="500" fill="url(#slate-key)"/>
+
+  <!-- Shoulders, then head. Cropped by the frame at the chest, the way a
+       portrait is, rather than floating in the middle of the box. -->
+  <path d="M60 500 C 70 408, 128 366, 200 366 C 272 366, 330 408, 340 500 Z" fill="#080a0d"/>
+  <circle cx="200" cy="286" r="74" fill="#080a0d"/>
+
+  <!-- A single rim light down one side, so the silhouette has a direction. -->
+  <path d="M266 318 C 276 296, 276 262, 262 240 C 284 266, 286 306, 272 330 Z" fill="#8fa3b8" opacity="0.33"/>
+  <path d="M312 452 C 308 414, 288 388, 262 376 C 304 386, 330 418, 336 460 Z" fill="#8fa3b8" opacity="0.20"/>
+
+  <rect width="400" height="500" fill="url(#slate-floor)"/>
+</svg>
