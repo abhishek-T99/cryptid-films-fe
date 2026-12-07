@@ -7,16 +7,19 @@ import MovieDetail from '@/pages/MovieDetail'
 import MoviesIndex from '@/pages/MoviesIndex'
 import NotFound from '@/pages/NotFound'
 import PageView from '@/pages/PageView'
+import PersonDetail from '@/pages/PersonDetail'
 import ServiceDetail from '@/pages/ServiceDetail'
 import ServicesIndex from '@/pages/ServicesIndex'
+import TeamIndex from '@/pages/TeamIndex'
 
 /**
- * The 38 routes, and which endpoint owns each.
+ * The 39 routes, and which endpoint owns each.
  *
- *   20  pages     GET /api/pages/?path=…      live now
+ *   19  pages     GET /api/pages/?path=…      live now
  *    9  films     GET /api/movies/            live now
  *    8  services  GET /api/services/          live now
  *    2  contact   GET /api/contact/desks/     live now
+ *    1  people    GET /api/people/{slug}/     live now
  *
  * ──────────────────────────────────────────────────────────────────────────
  * ROUTE ORDERING RULE — the one thing in this file that will bite.
@@ -25,7 +28,8 @@ import ServicesIndex from '@/pages/ServicesIndex'
  * catalogue, not film slugs. They must be declared BEFORE `/movies/:slug`,
  * or "features" matches the slug route and the catalogue is never queried.
  * Same for `/services/facilities`, which is a page alias, ahead of
- * `/services/:slug`.
+ * `/services/:slug`, and for `/about/team`, which is a real roster index
+ * rather than a prose page, ahead of `/about/:slug`.
  *
  * React Router v7 ranks static segments above dynamic ones, so this is belt
  * and braces rather than the only defence — but the order is also how a
@@ -49,6 +53,15 @@ export default function AppRoutes() {
       {/* --- pages: section roots and prose ------------------------------ */}
       <Route path="/about" element={<PageView />} />
       <Route path="/contact" element={<PageView />} />
+
+      {/* --- the roster: index BEFORE /about/:slug -----------------------
+          /about/team is a collection with its own component, not a prose
+          page, so it is declared ahead of the catch-all that would
+          otherwise render it as one. Third instance of the ordering rule
+          above, after the movie segments and /services/facilities. ------ */}
+      <Route path="/about/team" element={<TeamIndex />} />
+      <Route path="/about/team/:slug" element={<PersonDetail />} />
+
       <Route path="/about/:slug" element={<PageView />} />
       <Route path="/legal/:slug" element={<PageView />} />
       <Route path="/contact/submissions" element={<PageView />} />
