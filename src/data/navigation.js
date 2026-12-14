@@ -248,12 +248,6 @@ export const menu = [
             "description": "Interviews and screeners"
           },
           {
-            "id": "submissions",
-            "label": "Script Submissions",
-            "href": "/contact/submissions",
-            "description": "Via accredited agents"
-          },
-          {
             "id": "visit",
             "label": "Visit the Studio",
             "href": "/contact/visit",

@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 
 import { MOVIE_ROUTE_QUERIES } from '@/data/movieRoutes'
 import ContactForm from '@/pages/ContactForm'
+import ContactIndex from '@/pages/ContactIndex'
 import Home from '@/pages/Home'
 import MovieDetail from '@/pages/MovieDetail'
 import MoviesIndex from '@/pages/MoviesIndex'
@@ -11,6 +12,7 @@ import PersonDetail from '@/pages/PersonDetail'
 import ServiceDetail from '@/pages/ServiceDetail'
 import ServicesIndex from '@/pages/ServicesIndex'
 import TeamIndex from '@/pages/TeamIndex'
+import VisitStudio from '@/pages/VisitStudio'
 
 /**
  * The 39 routes, and which endpoint owns each.
@@ -52,7 +54,9 @@ export default function AppRoutes() {
 
       {/* --- pages: section roots and prose ------------------------------ */}
       <Route path="/about" element={<PageView />} />
-      <Route path="/contact" element={<PageView />} />
+      {/* A hub, not a page: it lists the four desks from
+          /api/contact/desks/. Still pages-owned, still no new route. */}
+      <Route path="/contact" element={<ContactIndex />} />
 
       {/* --- the roster: index BEFORE /about/:slug -----------------------
           /about/team is a collection with its own component, not a prose
@@ -65,7 +69,10 @@ export default function AppRoutes() {
       <Route path="/about/:slug" element={<PageView />} />
       <Route path="/legal/:slug" element={<PageView />} />
       <Route path="/contact/submissions" element={<PageView />} />
-      <Route path="/contact/visit" element={<PageView />} />
+      {/* Its own component, not PageView: it renders a map and reads
+          /api/studio/ as well as its page copy. No new route — this
+          path already existed and is still pages-owned. */}
+      <Route path="/contact/visit" element={<VisitStudio />} />
 
       {/* --- films: the eight reserved segments FIRST --------------------
           Each is a filtered VIEW of the catalogue, not a film slug. Declared
