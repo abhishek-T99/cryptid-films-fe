@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 
 import { MOVIE_ROUTE_QUERIES } from '@/data/movieRoutes'
 import ContactForm from '@/pages/ContactForm'
+import ContactIndex from '@/pages/ContactIndex'
 import Home from '@/pages/Home'
 import MovieDetail from '@/pages/MovieDetail'
 import MoviesIndex from '@/pages/MoviesIndex'
@@ -53,7 +54,9 @@ export default function AppRoutes() {
 
       {/* --- pages: section roots and prose ------------------------------ */}
       <Route path="/about" element={<PageView />} />
-      <Route path="/contact" element={<PageView />} />
+      {/* A hub, not a page: it lists the four desks from
+          /api/contact/desks/. Still pages-owned, still no new route. */}
+      <Route path="/contact" element={<ContactIndex />} />
 
       {/* --- the roster: index BEFORE /about/:slug -----------------------
           /about/team is a collection with its own component, not a prose
