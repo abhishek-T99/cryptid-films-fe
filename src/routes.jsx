@@ -11,6 +11,7 @@ import PersonDetail from '@/pages/PersonDetail'
 import ServiceDetail from '@/pages/ServiceDetail'
 import ServicesIndex from '@/pages/ServicesIndex'
 import TeamIndex from '@/pages/TeamIndex'
+import VisitStudio from '@/pages/VisitStudio'
 
 /**
  * The 39 routes, and which endpoint owns each.
@@ -65,7 +66,10 @@ export default function AppRoutes() {
       <Route path="/about/:slug" element={<PageView />} />
       <Route path="/legal/:slug" element={<PageView />} />
       <Route path="/contact/submissions" element={<PageView />} />
-      <Route path="/contact/visit" element={<PageView />} />
+      {/* Its own component, not PageView: it renders a map and reads
+          /api/studio/ as well as its page copy. No new route — this
+          path already existed and is still pages-owned. */}
+      <Route path="/contact/visit" element={<VisitStudio />} />
 
       {/* --- films: the eight reserved segments FIRST --------------------
           Each is a filtered VIEW of the catalogue, not a film slug. Declared
